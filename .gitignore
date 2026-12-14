@@ -1,0 +1,15 @@
+# Personal / local debug files (never commit!)
+session_cache.json
+*.har
+*.log
+*.backup.scripting
+*.ps1
+
+# Local build artifacts (exported locally, not pushed to GitHub)
+/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

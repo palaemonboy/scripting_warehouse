@@ -1,0 +1,10 @@
+{
+  "name": "SIMBA Usage",
+  "entry": "index.tsx",
+  "icon": "antenna.radiowaves.left.and.right",
+  "color": "rgba(255, 90, 31, 1)",
+  "version": "1.0.0",
+  "description": "SIMBA Telecom Singapore data, wallet balance, voice & SMS usage widget",
+  "runInApp": true,
+  "intentInputTypes": []
+}

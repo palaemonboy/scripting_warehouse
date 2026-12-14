@@ -1,0 +1,10 @@
+{
+  "name": "CUniq Usage",
+  "entry": "index.tsx",
+  "icon": "chart.bar.fill",
+  "color": "rgba(18, 166, 228, 1)",
+  "version": "2.2.0",
+  "description": "CUniq（新加坡联通）话费余额、流量、通话与短信小组件",
+  "runInApp": true,
+  "intentInputTypes": []
+}
