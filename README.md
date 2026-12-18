@@ -54,6 +54,31 @@ Click any script below to view its setup guide, or tap **Import in Scripting** f
   </tr>
 </table>
 
+### Perpetual Calendar (万年历)
+
+[View Setup Guide →](./perpetual-calendar/) · [Import in Scripting](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fperpetual-calendar%22%5D)
+
+<table>
+  <tr>
+    <th align="center">Theme</th>
+    <th align="center">Small</th>
+    <th align="center">Medium</th>
+    <th align="center">Large</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>Dark</strong></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/small-dark.png" width="160" alt="Perpetual Calendar Small Widget (Dark)" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/medium-dark.png" width="330" alt="Perpetual Calendar Medium Widget (Dark)" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/large-dark.jpg" width="230" alt="Perpetual Calendar Large Widget (Dark)" /></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>Light</strong></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/small-light.png" width="160" alt="Perpetual Calendar Small Widget (Light)" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/medium-light.png" width="330" alt="Perpetual Calendar Medium Widget (Light)" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/large-light.jpg" width="230" alt="Perpetual Calendar Large Widget (Light)" /></td>
+  </tr>
+</table>
+
 ---
 
 ## How to Install & Update
@@ -74,7 +99,8 @@ scripting_warehouse/
 ├── README.zh-CN.md            # Script directory & previews (简体中文)
 ├── assets/                    # Widget preview screenshots
 │   ├── simba-usage/
-│   └── cuniq-usage/
+│   ├── cuniq-usage/
+│   └── perpetual-calendar/
 ├── simba-usage/               # SIMBA Telecom SG widget & Gmail OTP script template
 ├── cuniq-usage/               # CUniq SG widget
 └── perpetual-calendar/        # Chinese Lunar Calendar, Huangli, Holidays & Countdown widgets

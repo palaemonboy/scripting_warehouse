@@ -54,6 +54,31 @@
   </tr>
 </table>
 
+### 万年历 (Perpetual Calendar)
+
+[查看配置指南 →](./perpetual-calendar/README.zh-CN.md) · [一键导入 Scripting](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fperpetual-calendar%22%5D)
+
+<table>
+  <tr>
+    <th align="center">主题</th>
+    <th align="center">小号 (Small)</th>
+    <th align="center">中号 (Medium)</th>
+    <th align="center">大号 (Large)</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>深色</strong></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/small-dark.png" width="160" alt="万年历小号小组件（深色）" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/medium-dark.png" width="330" alt="万年历中号小组件（深色）" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/large-dark.jpg" width="230" alt="万年历大号小组件（深色）" /></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>浅色</strong></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/small-light.png" width="160" alt="万年历小号小组件（浅色）" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/medium-light.png" width="330" alt="万年历中号小组件（浅色）" /></td>
+    <td align="center" valign="middle"><img src="./assets/perpetual-calendar/large-light.jpg" width="230" alt="万年历大号小组件（浅色）" /></td>
+  </tr>
+</table>
+
 ---
 
 ## 安装与更新方式
@@ -74,7 +99,8 @@ scripting_warehouse/
 ├── README.zh-CN.md            # 脚本总目录与效果预览（简体中文）
 ├── assets/                    # 小组件渲染预览图
 │   ├── simba-usage/
-│   └── cuniq-usage/
+│   ├── cuniq-usage/
+│   └── perpetual-calendar/
 ├── simba-usage/               # SIMBA 用量小组件与 Gmail 取码脚本模板
 ├── cuniq-usage/               # CUniq 用量小组件
 └── perpetual-calendar/        # 万年历全尺寸与锁屏小组件套件

@@ -6,6 +6,31 @@
 
 ---
 
+## 效果预览
+
+<table>
+  <tr>
+    <th align="center">主题</th>
+    <th align="center">小号 (Small)</th>
+    <th align="center">中号 (Medium)</th>
+    <th align="center">大号 (Large)</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>深色</strong></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/small-dark.png" width="160" alt="万年历小号小组件（深色）" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/medium-dark.png" width="330" alt="万年历中号小组件（深色）" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/large-dark.jpg" width="230" alt="万年历大号小组件（深色）" /></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>浅色</strong></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/small-light.png" width="160" alt="万年历小号小组件（浅色）" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/medium-light.png" width="330" alt="万年历中号小组件（浅色）" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/large-light.jpg" width="230" alt="万年历大号小组件（浅色）" /></td>
+  </tr>
+</table>
+
+---
+
 ## 功能特点
 
 - **20 款桌面小组件样式 + 14 款锁屏小组件样式**

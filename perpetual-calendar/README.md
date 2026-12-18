@@ -6,6 +6,31 @@ A comprehensive Chinese Lunar Calendar, Huangli Almanac, Holiday, Schedule & Cou
 
 ---
 
+## Preview
+
+<table>
+  <tr>
+    <th align="center">Theme</th>
+    <th align="center">Small</th>
+    <th align="center">Medium</th>
+    <th align="center">Large</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>Dark</strong></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/small-dark.png" width="160" alt="Perpetual Calendar Small Widget (Dark)" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/medium-dark.png" width="330" alt="Perpetual Calendar Medium Widget (Dark)" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/large-dark.jpg" width="230" alt="Perpetual Calendar Large Widget (Dark)" /></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><strong>Light</strong></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/small-light.png" width="160" alt="Perpetual Calendar Small Widget (Light)" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/medium-light.png" width="330" alt="Perpetual Calendar Medium Widget (Light)" /></td>
+    <td align="center" valign="middle"><img src="../assets/perpetual-calendar/large-light.jpg" width="230" alt="Perpetual Calendar Large Widget (Light)" /></td>
+  </tr>
+</table>
+
+---
+
 ## Features
 
 - **20 Home Screen Widget Styles + 14 Lock Screen Styles**
