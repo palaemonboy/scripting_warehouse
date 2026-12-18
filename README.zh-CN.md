@@ -14,6 +14,7 @@
 | :--- | :--- | :---: | :---: | :---: |
 | **SIMBA Usage** | 新加坡 SIMBA 主流量 / APAC / Global 流量、钱包余额、通话与短信小组件（支持定时 OTP 刷新与 JWT 复用） | `1.0.0` | [查看说明 →](./simba-usage/README.zh-CN.md) | [一键导入](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fsimba-usage%22%5D) |
 | **CUniq Usage** | 新加坡联通 CUniq 话费余额、多地区流量、通话与短信余量小组件 | `2.2.0` | [查看说明 →](./cuniq-usage/README.zh-CN.md) | [一键导入](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fcuniq-usage%22%5D) |
+| **万年历 (Perpetual Calendar)** | 农历黄历（可总开关隐藏）、中/新/港公共假期（`休`/`班`、`sg`、`hk`）、Open-Meteo 免费天气、Apple 日历日程、倒数日与锁屏组件 | `1.2.0` | [查看说明 →](./perpetual-calendar/README.zh-CN.md) | [一键导入](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fperpetual-calendar%22%5D) |
 
 ---
 
@@ -75,7 +76,8 @@ scripting_warehouse/
 │   ├── simba-usage/
 │   └── cuniq-usage/
 ├── simba-usage/               # SIMBA 用量小组件与 Gmail 取码脚本模板
-└── cuniq-usage/               # CUniq 用量小组件
+├── cuniq-usage/               # CUniq 用量小组件
+└── perpetual-calendar/        # 万年历全尺寸与锁屏小组件套件
 ```
 
 ---

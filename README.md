@@ -14,6 +14,7 @@ Click any script below to view its setup guide, or tap **Import in Scripting** f
 | :--- | :--- | :---: | :---: | :---: |
 | **SIMBA Usage** | SIMBA Telecom (SG) Main / APAC / Global data, wallet balance, voice & SMS widgets with scheduled OTP sync | `1.0.0` | [View Guide →](./simba-usage/) | [Import in Scripting](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fsimba-usage%22%5D) |
 | **CUniq Usage** | CUniq (China Unicom SG) account balance, regional data, remaining voice & SMS widgets | `2.2.0` | [View Guide →](./cuniq-usage/) | [Import in Scripting](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fcuniq-usage%22%5D) |
+| **Perpetual Calendar (万年历)** | Chinese Lunar calendar, toggleable Huangli (`宜`/`忌`), CN/SG/HK public holidays (`休`/`班`, `sg`, `hk`), free Open-Meteo weather, Apple Calendar events, countdowns & Lock Screen widgets | `1.2.0` | [View Guide →](./perpetual-calendar/) | [Import in Scripting](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Fperpetual-calendar%22%5D) |
 
 ---
 
@@ -75,7 +76,8 @@ scripting_warehouse/
 │   ├── simba-usage/
 │   └── cuniq-usage/
 ├── simba-usage/               # SIMBA Telecom SG widget & Gmail OTP script template
-└── cuniq-usage/               # CUniq SG widget
+├── cuniq-usage/               # CUniq SG widget
+└── perpetual-calendar/        # Chinese Lunar Calendar, Huangli, Holidays & Countdown widgets
 ```
 
 ---
