@@ -1,0 +1,25 @@
+#!name = 掌盟凭据桥接（供 Scripting 小组件）
+#!desc = 静默捕获掌上英雄联盟最新 ct / tid(wt) / access_token / gh-header / scene，并通过本地虚拟接口 https://mlol.qt.qq.com/__loon_creds__ 提供给 iOS Scripting 小组件主动读取（不做推送、不走外网）。
+#!author = palaemonboy
+#!homepage = https://github.com/palaemonboy/scripting_warehouse/tree/main/lol-friend-status
+#!tag = 掌盟, LOL, Scripting
+#!date = 2026-12-19
+
+[Argument]
+notify = switch, false, tag = 抓到新凭据时弹窗提示, desc = 默认静默；首次配置调试时可临时打开确认是否成功捕获
+
+[Script]
+# 1. 本地虚拟桥接接口：Scripting 小组件通过 GET/POST https://mlol.qt.qq.com/__loon_creds__ 读写 Loon 里的最新凭据
+http-request ^https:\/\/mlol\.qt\.qq\.com\/__loon_creds__ script-path=https://raw.githubusercontent.com/palaemonboy/scripting_warehouse/main/lol-friend-status/loon/mlol_creds_bridge.js, requires-body=true, timeout=5, tag=掌盟凭据本地桥接
+
+# 2. 捕获掌盟票据刷新响应（拿到长期 ct、短期 tid=wt 与 access_token）
+http-response ^https:\/\/mlol\.qt\.qq\.com\/go\/auth\/(refresh_client_ticket|refresh_third_token) script-path=https://raw.githubusercontent.com/palaemonboy/scripting_warehouse/main/lol-friend-status/loon/mlol_creds_bridge.js, requires-body=true, timeout=10, tag=掌盟票据捕获, argument=[{notify}]
+
+# 3. 捕获主角色列表响应（拿到 lol / tft 各自的 scene）
+http-response ^https:\/\/mlol\.qt\.qq\.com\/go\/account\/getallgameroles script-path=https://raw.githubusercontent.com/palaemonboy/scripting_warehouse/main/lol-friend-status/loon/mlol_creds_bridge.js, requires-body=true, timeout=10, tag=掌盟角色Scene捕获, argument=[{notify}]
+
+# 4. 捕获好友/订阅与冷启动票据请求头与请求体（兜底更新 Cookie、gh-header、scene 与 ct）
+http-request ^https:\/\/mlol\.qt\.qq\.com\/go\/(relation\/(get_friend_online_state|query_relation_list|subscribe\/list)|auth\/(refresh_client_ticket|get_client_tmp_ticket)) script-path=https://raw.githubusercontent.com/palaemonboy/scripting_warehouse/main/lol-friend-status/loon/mlol_creds_bridge.js, requires-body=true, timeout=10, tag=掌盟Cookie与Scene捕获, argument=[{notify}]
+
+[Mitm]
+hostname = mlol.qt.qq.com
