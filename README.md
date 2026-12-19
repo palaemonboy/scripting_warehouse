@@ -80,6 +80,19 @@ Click any script below to view its setup guide, or tap **Import in Scripting** f
   </tr>
 </table>
 
+### LOL Friend Status (掌盟好友状态)
+
+[View Setup Guide →](./lol-friend-status/) · [Import in Scripting](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Flol-friend-status%22%5D) · [Loon Plugin](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fpalaemonboy%2Fscripting_warehouse%2Fmain%2Flol-friend-status%2Floon%2Fmlol_friend.plugin)
+
+<table>
+  <tr>
+    <th align="center">Small</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><img src="./assets/lol-friend-status/small.jpg" width="170" alt="LOL Friend Status Small Widget" /></td>
+  </tr>
+</table>
+
 ---
 
 ## How to Install & Update
@@ -101,7 +114,8 @@ scripting_warehouse/
 ├── assets/                    # Widget preview screenshots
 │   ├── simba-usage/
 │   ├── cuniq-usage/
-│   └── perpetual-calendar/
+│   ├── perpetual-calendar/
+│   └── lol-friend-status/
 ├── simba-usage/               # SIMBA Telecom SG widget & Gmail OTP script template
 ├── cuniq-usage/               # CUniq SG widget
 ├── perpetual-calendar/        # Chinese Lunar Calendar, Huangli, Holidays & Countdown widgets

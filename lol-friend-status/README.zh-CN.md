@@ -6,6 +6,19 @@
 
 ---
 
+## 效果预览
+
+<table>
+  <tr>
+    <th align="center">小号 (Small)</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><img src="../assets/lol-friend-status/small.jpg" width="170" alt="掌盟好友状态小号小组件" /></td>
+  </tr>
+</table>
+
+---
+
 ## 功能特点
 
 - **专注订阅好友的精致全尺寸小组件（小 / 中 / 大号 & 锁屏）**

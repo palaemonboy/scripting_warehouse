@@ -80,6 +80,19 @@
   </tr>
 </table>
 
+### 掌盟好友状态 (LOL Friend Status)
+
+[查看配置指南 →](./lol-friend-status/README.zh-CN.md) · [一键导入 Scripting](https://scripting.fun/import_scripts?urls=%5B%22https%3A%2F%2Fgithub.com%2Fpalaemonboy%2Fscripting_warehouse%2Ftree%2Fmain%2Flol-friend-status%22%5D) · [Loon 插件](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fpalaemonboy%2Fscripting_warehouse%2Fmain%2Flol-friend-status%2Floon%2Fmlol_friend.plugin)
+
+<table>
+  <tr>
+    <th align="center">小号 (Small)</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><img src="./assets/lol-friend-status/small.jpg" width="170" alt="掌盟好友状态小号小组件" /></td>
+  </tr>
+</table>
+
 ---
 
 ## 安装与更新方式
@@ -101,7 +114,8 @@ scripting_warehouse/
 ├── assets/                    # 小组件渲染预览图
 │   ├── simba-usage/
 │   ├── cuniq-usage/
-│   └── perpetual-calendar/
+│   ├── perpetual-calendar/
+│   └── lol-friend-status/
 ├── simba-usage/               # SIMBA 用量小组件与 Gmail 取码脚本模板
 ├── cuniq-usage/               # CUniq 用量小组件
 ├── perpetual-calendar/        # 万年历全尺寸与锁屏小组件套件

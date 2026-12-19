@@ -6,6 +6,19 @@ An iOS Home Screen & Lock Screen widget for **League of Legends (CN / 掌上英�
 
 ---
 
+## Preview
+
+<table>
+  <tr>
+    <th align="center">Small</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><img src="../assets/lol-friend-status/small.jpg" width="170" alt="LOL Friend Status Small Widget" /></td>
+  </tr>
+</table>
+
+---
+
 ## Features
 
 - **Live Subscribed Friends Status (Small / Medium / Large / Lock Screen)**

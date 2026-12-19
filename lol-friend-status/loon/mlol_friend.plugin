@@ -1,4 +1,4 @@
-#!name = 掌盟凭据桥接（供 Scripting 小组件）
+#!name = 掌上英雄联盟配置获取工具
 #!desc = 静默捕获掌上英雄联盟最新 ct / tid(wt) / access_token / gh-header / scene，并通过本地虚拟接口 https://mlol.qt.qq.com/__loon_creds__ 提供给 iOS Scripting 小组件主动读取（不做推送、不走外网）。
 #!author = palaemonboy
 #!homepage = https://github.com/palaemonboy/scripting_warehouse/tree/main/lol-friend-status
