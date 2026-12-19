@@ -40,6 +40,7 @@ function LargeFriendRow(props: {
   friend: FriendStatusItem
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   chromeStyle: WidgetChromeStyle
   language: AppLanguage
   compact?: boolean
@@ -93,7 +94,7 @@ function LargeFriendRow(props: {
       .join(' · ')
   }
 
-  const locPlate = formatLocationPlate(f.location)
+  const locPlate = props.showLocation ? formatLocationPlate(f.location) : ''
 
   return (
     <HStack alignment="center" spacing={8} frame={{ maxWidth: 'infinity' }}>
@@ -206,6 +207,7 @@ export function LargeLayout(props: {
   chromeStyle: WidgetChromeStyle
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   language: AppLanguage
   isStale?: boolean
 }) {
@@ -331,6 +333,7 @@ export function LargeLayout(props: {
               friend={item}
               showLastMatch={props.showLastMatch}
               showTier={props.showTier}
+              showLocation={props.showLocation}
               chromeStyle={props.chromeStyle}
               language={props.language}
               compact={dense}

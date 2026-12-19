@@ -56,6 +56,7 @@ function FriendDetailRow(props: {
   friend: FriendStatusItem
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   language: AppLanguage
 }) {
   const t = getStrings(props.language)
@@ -68,12 +69,12 @@ function FriendDetailRow(props: {
       ? '#0C8CE9'
       : 'systemGreen'
 
-  const locPlate = formatLocationPlate(f.location)
+  const locPlate = props.showLocation ? formatLocationPlate(f.location) : ''
   const metaParts = [
     f.nickName && f.nickName !== f.shortName ? f.nickName : '',
     f.areaName,
     props.showTier ? f.tier : '',
-    f.location || '',
+    props.showLocation ? f.location || '' : '',
     f.recentTeam ? t.recentTeamTag : ''
   ].filter(Boolean)
 
@@ -174,6 +175,7 @@ export function FriendsCardView(props: {
   data: VisibleFriendsData | null
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   language: AppLanguage
   source: 'live' | 'cache' | 'empty' | 'error'
   errorMessage?: string
@@ -367,6 +369,7 @@ export function FriendsCardView(props: {
               friend={f}
               showLastMatch={props.showLastMatch}
               showTier={props.showTier}
+              showLocation={props.showLocation}
               language={props.language}
             />
           ))}

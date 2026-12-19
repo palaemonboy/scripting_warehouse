@@ -96,6 +96,7 @@ function WidgetView(props: {
   chromeStyle: WidgetChromeStyle
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   language: AppLanguage
 }) {
   const t = getStrings(props.language)
@@ -168,6 +169,7 @@ function WidgetView(props: {
         data={props.data}
         chromeStyle={props.chromeStyle}
         showLastMatch={props.showLastMatch}
+        showLocation={props.showLocation}
         language={props.language}
         isStale={props.isStale}
       />
@@ -182,6 +184,7 @@ function WidgetView(props: {
         chromeStyle={props.chromeStyle}
         showLastMatch={props.showLastMatch}
         showTier={props.showTier}
+        showLocation={props.showLocation}
         language={props.language}
         isStale={props.isStale}
       />
@@ -194,6 +197,7 @@ function WidgetView(props: {
       chromeStyle={props.chromeStyle}
       showLastMatch={props.showLastMatch}
       showTier={props.showTier}
+      showLocation={props.showLocation}
       language={props.language}
       isStale={props.isStale}
     />
@@ -319,6 +323,7 @@ async function main() {
       chromeStyle={settings.widgetChromeStyle}
       showLastMatch={settings.showLastMatch}
       showTier={settings.showTier}
+      showLocation={settings.showLocation}
       language={settings.language}
     />,
     {

@@ -94,6 +94,7 @@ function MediumFullRow(props: {
   friend: FriendStatusItem
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   chromeStyle: WidgetChromeStyle
   language: AppLanguage
   compact?: boolean
@@ -127,7 +128,7 @@ function MediumFullRow(props: {
     subMuted = true
   }
 
-  const locPlate = formatLocationPlate(f.location)
+  const locPlate = props.showLocation ? formatLocationPlate(f.location) : ''
 
   return (
     <HStack alignment="center" spacing={7} frame={{ maxWidth: 'infinity' }}>
@@ -216,6 +217,7 @@ function MediumGridCell(props: {
   friend: FriendStatusItem
   width: number
   showLastMatch: boolean
+  showLocation: boolean
   chromeStyle: WidgetChromeStyle
   language: AppLanguage
 }) {
@@ -242,7 +244,7 @@ function MediumGridCell(props: {
       ? `${t.lastSeenPrefix} ${formatMatchEndTime(f.lastSeenOnlineSec, props.language, true)}`
       : ''
 
-  const locPlate = formatLocationPlate(f.location)
+  const locPlate = props.showLocation ? formatLocationPlate(f.location) : ''
 
   return (
     <VStack alignment="leading" spacing={2} frame={{ width: props.width }}>
@@ -310,6 +312,7 @@ export function MediumLayout(props: {
   chromeStyle: WidgetChromeStyle
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   language: AppLanguage
   isStale?: boolean
 }) {
@@ -431,6 +434,7 @@ export function MediumLayout(props: {
                           friend={item}
                           width={colW}
                           showLastMatch={props.showLastMatch}
+                          showLocation={props.showLocation}
                           chromeStyle={props.chromeStyle}
                           language={props.language}
                         />
@@ -454,6 +458,7 @@ export function MediumLayout(props: {
                 friend={item}
                 showLastMatch={props.showLastMatch}
                 showTier={props.showTier}
+                showLocation={props.showLocation}
                 chromeStyle={props.chromeStyle}
                 language={props.language}
                 compact={shown.length >= 3}

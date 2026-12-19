@@ -51,6 +51,7 @@ export interface Settings {
   showOffline: boolean
   showLastMatch: boolean
   showTier: boolean
+  showLocation: boolean
   hiddenFriendIds: string[]
   autoRefreshCt: boolean
   refreshMinutes: number
@@ -72,6 +73,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showOffline: true,
   showLastMatch: true,
   showTier: true,
+  showLocation: true,
   hiddenFriendIds: [],
   autoRefreshCt: true,
   refreshMinutes: DEFAULT_REFRESH_MINUTES,
@@ -303,6 +305,7 @@ export function loadSettings(): Settings {
     showOffline: typeof raw?.showOffline === 'boolean' ? raw.showOffline : true,
     showLastMatch: typeof raw?.showLastMatch === 'boolean' ? raw.showLastMatch : true,
     showTier: typeof raw?.showTier === 'boolean' ? raw.showTier : true,
+    showLocation: typeof raw?.showLocation === 'boolean' ? raw.showLocation : true,
     hiddenFriendIds: Array.from(new Set<string>(hidden)),
     autoRefreshCt: typeof raw?.autoRefreshCt === 'boolean' ? raw.autoRefreshCt : true,
     refreshMinutes: REFRESH_OPTIONS.includes(minutes) ? minutes : DEFAULT_REFRESH_MINUTES,
@@ -318,6 +321,7 @@ export function saveSettings(s: Settings): void {
     showOffline: s.showOffline,
     showLastMatch: s.showLastMatch,
     showTier: s.showTier,
+    showLocation: s.showLocation,
     hiddenFriendIds: s.hiddenFriendIds,
     autoRefreshCt: s.autoRefreshCt,
     refreshMinutes: s.refreshMinutes,

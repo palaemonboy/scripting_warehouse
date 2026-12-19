@@ -200,6 +200,7 @@ export function FriendsPage(props: {
             data={visibleData}
             showLastMatch={props.settings.showLastMatch}
             showTier={props.settings.showTier}
+            showLocation={props.settings.showLocation}
             language={props.settings.language}
             source={source}
             errorMessage={errorMessage}

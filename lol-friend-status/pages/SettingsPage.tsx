@@ -257,6 +257,16 @@ export function SettingsPage(props: {
               padding={{ vertical: true }}
               frame={{ minHeight: 44, maxWidth: 'infinity' }}
             />
+            <GlassDivider />
+            <Toggle
+              title={t.showLocation}
+              value={props.settings.showLocation}
+              onChanged={(v: boolean) =>
+                props.onUpdateSettings({ ...props.settings, showLocation: v })
+              }
+              padding={{ vertical: true }}
+              frame={{ minHeight: 44, maxWidth: 'infinity' }}
+            />
             {knownFriends.map(item => (
               <VStack key={item.id} spacing={0} frame={{ maxWidth: 'infinity' }}>
                 <GlassDivider />
@@ -471,7 +481,7 @@ export function SettingsPage(props: {
             >
               <Text>{t.version}</Text>
               <Spacer />
-              <Text foregroundStyle="secondaryLabel">2.4.0</Text>
+              <Text foregroundStyle="secondaryLabel">2.4.1</Text>
             </HStack>
             <GlassDivider />
             <Button

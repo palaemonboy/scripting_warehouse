@@ -85,6 +85,7 @@ const ZH = {
   showOffline: '显示离线中的订阅好友',
   showLastMatch: '显示上次对局结束时间',
   showTier: '显示段位',
+  showLocation: '显示 IP 属地（车牌简称）',
   syncSubscribed: '同步订阅好友名单',
   syncingSubscribed: '正在同步订阅好友…',
   displayNote:
@@ -221,6 +222,7 @@ const EN: Record<keyof typeof ZH, string> = {
   showOffline: 'Show Offline Subscribed Friends',
   showLastMatch: 'Show Last Match End Time',
   showTier: 'Show Rank Tier',
+  showLocation: 'Show IP Region Badge',
   syncSubscribed: 'Sync Subscribed List',
   syncingSubscribed: 'Syncing list…',
   displayNote:

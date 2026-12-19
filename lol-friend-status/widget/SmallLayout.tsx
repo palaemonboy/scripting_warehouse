@@ -39,6 +39,7 @@ function Watermark() {
 function SmallFriendRow(props: {
   friend: FriendStatusItem
   showLastMatch: boolean
+  showLocation: boolean
   chromeStyle: WidgetChromeStyle
   language: AppLanguage
 }) {
@@ -84,7 +85,7 @@ function SmallFriendRow(props: {
       ? `${t.lastSeenPrefix} ${formatMatchEndTime(f.lastSeenOnlineSec, props.language, true)}`
       : ''
 
-  const locPlate = formatLocationPlate(f.location)
+  const locPlate = props.showLocation ? formatLocationPlate(f.location) : ''
 
   return (
     <VStack alignment="leading" spacing={1.5} frame={{ maxWidth: 'infinity' }}>
@@ -208,6 +209,7 @@ export function SmallLayout(props: {
   data: VisibleFriendsData
   chromeStyle: WidgetChromeStyle
   showLastMatch: boolean
+  showLocation: boolean
   language: AppLanguage
   isStale?: boolean
 }) {
@@ -277,6 +279,7 @@ export function SmallLayout(props: {
               key={item.id}
               friend={item}
               showLastMatch={props.showLastMatch}
+              showLocation={props.showLocation}
               chromeStyle={props.chromeStyle}
               language={props.language}
             />
