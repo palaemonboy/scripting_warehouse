@@ -2,7 +2,12 @@ import { Button, HStack, Image, Spacer, Text, VStack, ZStack } from 'scripting'
 import type { FriendStatusItem } from '../api'
 import { RefreshLolFriendsIntent } from '../app_intents'
 import { LolBadge } from '../components/LolBadge'
-import { formatMatchEndTime, formatMatchResultLabel, getStrings } from '../i18n'
+import {
+  formatLocationPlate,
+  formatMatchEndTime,
+  formatMatchResultLabel,
+  getStrings
+} from '../i18n'
 import type {
   AppLanguage,
   VisibleFriendsData,
@@ -88,11 +93,13 @@ function LargeFriendRow(props: {
       .join(' · ')
   }
 
+  const locPlate = formatLocationPlate(f.location)
+
   return (
     <HStack alignment="center" spacing={8} frame={{ maxWidth: 'infinity' }}>
       <Image systemName="circle.fill" font={6.5} foregroundStyle={dotColor} />
       <VStack alignment="leading" spacing={2} frame={{ maxWidth: 'infinity' }}>
-        <HStack alignment="firstTextBaseline" spacing={6}>
+        <HStack alignment="center" spacing={5}>
           <Text
             font={props.compact ? 12.5 : 13.5}
             fontWeight={f.isOnline ? 'semibold' : 'medium'}
@@ -103,6 +110,33 @@ function LargeFriendRow(props: {
           >
             {f.displayName}
           </Text>
+          {locPlate ? (
+            clearMode ? (
+              <Text
+                font={9}
+                fontWeight="medium"
+                foregroundStyle={C.tertiary}
+                lineLimit={1}
+                layoutPriority={1}
+                {...(C.textShadow ? { shadow: C.textShadow } : {})}
+              >
+                {locPlate}
+              </Text>
+            ) : (
+              <Text
+                font={9}
+                fontWeight="medium"
+                foregroundStyle={C.secondary}
+                padding={{ horizontal: 4, vertical: 0.5 }}
+                background={C.pillBg}
+                clipShape={{ type: 'rect', cornerRadius: 4, style: 'continuous' }}
+                lineLimit={1}
+                layoutPriority={1}
+              >
+                {locPlate}
+              </Text>
+            )
+          ) : null}
           {props.showTier && f.tier ? (
             <Text
               font={10}

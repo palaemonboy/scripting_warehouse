@@ -2,7 +2,12 @@ import { Button, HStack, Image, Spacer, Text, VStack, ZStack } from 'scripting'
 import type { FriendStatusItem } from '../api'
 import { RefreshLolFriendsIntent } from '../app_intents'
 import { LolBadge } from '../components/LolBadge'
-import { formatMatchEndTime, formatMatchResultLabel, getStrings } from '../i18n'
+import {
+  formatLocationPlate,
+  formatMatchEndTime,
+  formatMatchResultLabel,
+  getStrings
+} from '../i18n'
 import type {
   AppLanguage,
   VisibleFriendsData,
@@ -122,11 +127,13 @@ function MediumFullRow(props: {
     subMuted = true
   }
 
+  const locPlate = formatLocationPlate(f.location)
+
   return (
     <HStack alignment="center" spacing={7} frame={{ maxWidth: 'infinity' }}>
       <Image systemName="circle.fill" font={6} foregroundStyle={dotColor} />
       <VStack alignment="leading" spacing={1.5} frame={{ maxWidth: 'infinity' }}>
-        <HStack alignment="firstTextBaseline" spacing={5}>
+        <HStack alignment="center" spacing={4.5}>
           <Text
             font={props.compact ? 12 : 13}
             fontWeight={f.isOnline ? 'semibold' : 'medium'}
@@ -137,6 +144,33 @@ function MediumFullRow(props: {
           >
             {f.shortName}
           </Text>
+          {locPlate ? (
+            props.chromeStyle === 'clear' ? (
+              <Text
+                font={8.5}
+                fontWeight="medium"
+                foregroundStyle={C.tertiary}
+                lineLimit={1}
+                layoutPriority={1}
+                {...(C.textShadow ? { shadow: C.textShadow } : {})}
+              >
+                {locPlate}
+              </Text>
+            ) : (
+              <Text
+                font={8.5}
+                fontWeight="medium"
+                foregroundStyle={C.secondary}
+                padding={{ horizontal: 3.5, vertical: 0.5 }}
+                background={C.pillBg}
+                clipShape={{ type: 'rect', cornerRadius: 3.5, style: 'continuous' }}
+                lineLimit={1}
+                layoutPriority={1}
+              >
+                {locPlate}
+              </Text>
+            )
+          ) : null}
           {props.showTier && f.tier ? (
             <Text
               font={10}
@@ -208,9 +242,11 @@ function MediumGridCell(props: {
       ? `${t.lastSeenPrefix} ${formatMatchEndTime(f.lastSeenOnlineSec, props.language, true)}`
       : ''
 
+  const locPlate = formatLocationPlate(f.location)
+
   return (
     <VStack alignment="leading" spacing={2} frame={{ width: props.width }}>
-      <HStack alignment="center" spacing={4.5} frame={{ width: props.width }}>
+      <HStack alignment="center" spacing={4} frame={{ width: props.width }}>
         <Image systemName="circle.fill" font={5.5} foregroundStyle={dotColor} />
         <Text
           font={11.5}
@@ -222,6 +258,33 @@ function MediumGridCell(props: {
         >
           {f.shortName}
         </Text>
+        {locPlate ? (
+          props.chromeStyle === 'clear' ? (
+            <Text
+              font={8}
+              fontWeight="medium"
+              foregroundStyle={C.tertiary}
+              lineLimit={1}
+              layoutPriority={1}
+              {...(C.textShadow ? { shadow: C.textShadow } : {})}
+            >
+              {locPlate}
+            </Text>
+          ) : (
+            <Text
+              font={8}
+              fontWeight="medium"
+              foregroundStyle={C.secondary}
+              padding={{ horizontal: 3, vertical: 0.5 }}
+              background={C.pillBg}
+              clipShape={{ type: 'rect', cornerRadius: 3, style: 'continuous' }}
+              lineLimit={1}
+              layoutPriority={1}
+            >
+              {locPlate}
+            </Text>
+          )
+        ) : null}
         <Spacer minLength={3} />
         <StatusPill friend={f} chromeStyle={props.chromeStyle} compact />
       </HStack>

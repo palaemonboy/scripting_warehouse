@@ -381,3 +381,76 @@ export function formatMatchResultLabel(
   }
   return match.resultTitle
 }
+
+const LOCATION_PLATE_MAP: Record<string, string> = {
+  北京: '京',
+  天津: '津',
+  上海: '沪',
+  重庆: '渝',
+  河北: '冀',
+  山西: '晋',
+  辽宁: '辽',
+  吉林: '吉',
+  黑龙江: '黑',
+  江苏: '苏',
+  浙江: '浙',
+  安徽: '皖',
+  福建: '闽',
+  江西: '赣',
+  山东: '鲁',
+  河南: '豫',
+  湖北: '鄂',
+  湖南: '湘',
+  广东: '粤',
+  海南: '琼',
+  四川: '川',
+  贵州: '贵',
+  云南: '云',
+  陕西: '陕',
+  甘肃: '甘',
+  青海: '青',
+  台湾: '台',
+  内蒙古: '蒙',
+  广西: '桂',
+  西藏: '藏',
+  宁夏: '宁',
+  新疆: '新',
+  香港: '港',
+  澳门: '澳',
+  新加坡: '坡',
+  日本: '日',
+  韩国: '韩',
+  美国: '美',
+  英国: '英',
+  法国: '法',
+  德国: '德',
+  加拿大: '加',
+  澳大利亚: '澳',
+  澳洲: '澳',
+  马来西亚: '马',
+  泰国: '泰',
+  俄罗斯: '俄',
+  意大利: '意',
+  西班牙: '西',
+  越南: '越',
+  新西兰: '纽'
+}
+
+/**
+ * 将掌盟 IP 属地（省/直辖市/国家）转换为单字车牌简称，如「重庆」->「渝」、「广东」->「粤」。
+ */
+export function formatLocationPlate(rawLocation?: string): string {
+  const s = String(rawLocation || '')
+    .trim()
+    .replace(/^中国/, '')
+    .replace(/(壮族|回族|维吾尔)?自治区$/, '')
+    .replace(/特别行政区$/, '')
+    .replace(/[省市]$/, '')
+    .trim()
+  if (!s) return ''
+  if (LOCATION_PLATE_MAP[s]) return LOCATION_PLATE_MAP[s]
+  for (const [k, v] of Object.entries(LOCATION_PLATE_MAP)) {
+    if (s.startsWith(k)) return v
+  }
+  return s.slice(0, 1)
+}

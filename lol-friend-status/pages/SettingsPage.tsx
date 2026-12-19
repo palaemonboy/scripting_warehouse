@@ -471,7 +471,7 @@ export function SettingsPage(props: {
             >
               <Text>{t.version}</Text>
               <Spacer />
-              <Text foregroundStyle="secondaryLabel">2.3.0</Text>
+              <Text foregroundStyle="secondaryLabel">2.4.0</Text>
             </HStack>
             <GlassDivider />
             <Button

@@ -3,7 +3,7 @@
   "entry": "index.tsx",
   "icon": "gamecontroller.fill",
   "color": "rgba(12, 140, 233, 1)",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "配合 Loon 静默获取掌盟登录态，在桌面小组件中主动查询 LOL / 云顶之弈订阅好友实时在线状态与上次对局结束时间",
   "localizedNames": {
     "zh": "掌盟好友状态",

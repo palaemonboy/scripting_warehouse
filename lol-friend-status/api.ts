@@ -32,7 +32,7 @@ export const LOON_BRIDGE_URL = 'https://mlol.qt.qq.com/__loon_creds__'
 export const MLOL_BASE_URL = 'https://mlol.qt.qq.com'
 const AUTH_ERROR_CODES = new Set([1001, 1002, 1003, 1004, 1005, 401, 403, -1001])
 
-const PROFILE_TTL_SEC = 72 * 3600
+const PROFILE_TTL_SEC = 24 * 3600
 const SUBS_WIDGET_TTL_SEC = 6 * 3600
 const MATCH_PRIVACY_TTL_SEC = 12 * 3600
 const MATCH_OFFLINE_TTL_SEC = 2 * 3600
@@ -120,6 +120,7 @@ export interface FriendStatusItem {
   tier: string
   areaId: string
   areaName: string
+  location?: string
   online: number
   isOnline: boolean
   onlineTag: string
@@ -171,6 +172,7 @@ interface CachedProfile {
   gameNickName: string
   tier: string
   areaName: string
+  location: string
   cachedAt: number
 }
 
@@ -811,7 +813,11 @@ async function resolveSubscribedProfiles(
 
   const missing = targets.filter(t => {
     const hit = cache[t.cacheKey]
-    return !hit || now - Number(hit.cachedAt || 0) > PROFILE_TTL_SEC
+    return (
+      !hit ||
+      hit.location === undefined ||
+      now - Number(hit.cachedAt || 0) > PROFILE_TTL_SEC
+    )
   })
 
   if (missing.length > 0) {
@@ -824,7 +830,7 @@ async function resolveSubscribedProfiles(
           source_game_zone: 'lol',
           opUuid: credsRef.current.user_id,
           clientType: Number(credsRef.current.client_type || 10),
-          isNeedMainInfo: 0,
+          isNeedMainInfo: 1,
           isNeedGameInfo: 1,
           isNeedRemark: 1,
           isNeedDress: 0,
@@ -853,6 +859,7 @@ async function resolveSubscribedProfiles(
           gameNickName: String(u.gameNickName || ''),
           tier: String(u.tier || ''),
           areaName: String(firstGame?.areaName || ''),
+          location: String(u.latestLocation || '').trim(),
           cachedAt: now
         }
       }
@@ -1191,6 +1198,7 @@ function buildFriendsSnapshot(
       tier: p?.tier || '',
       areaId,
       areaName: AREA_NAMES[areaId] || p?.areaName || (areaId ? `大区${areaId}` : ''),
+      location: p?.location || '',
       online,
       isOnline,
       onlineTag: String(st?.online_tag || (isOnline ? '游戏在线' : '游戏离线')),

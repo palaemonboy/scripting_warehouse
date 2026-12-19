@@ -9,7 +9,13 @@ import {
 } from 'scripting'
 import type { Color } from 'scripting'
 import type { FriendStatusItem } from '../api'
-import { formatMatchEndTime, formatMatchResultLabel, formatRelativeTime, getStrings } from '../i18n'
+import {
+  formatLocationPlate,
+  formatMatchEndTime,
+  formatMatchResultLabel,
+  formatRelativeTime,
+  getStrings
+} from '../i18n'
 import type { AppLanguage, VisibleFriendsData } from '../settings'
 import { CARD_RADIUS } from './GlassList'
 import { LolBadge } from './LolBadge'
@@ -62,16 +68,18 @@ function FriendDetailRow(props: {
       ? '#0C8CE9'
       : 'systemGreen'
 
+  const locPlate = formatLocationPlate(f.location)
   const metaParts = [
     f.nickName && f.nickName !== f.shortName ? f.nickName : '',
     f.areaName,
     props.showTier ? f.tier : '',
+    f.location || '',
     f.recentTeam ? t.recentTeamTag : ''
   ].filter(Boolean)
 
   return (
     <VStack alignment="leading" spacing={4} frame={{ maxWidth: 'infinity' }}>
-      <HStack alignment="center" spacing={7} frame={{ maxWidth: 'infinity' }}>
+      <HStack alignment="center" spacing={6} frame={{ maxWidth: 'infinity' }}>
         <Image
           systemName="circle.fill"
           font={7}
@@ -86,7 +94,24 @@ function FriendDetailRow(props: {
         >
           {f.displayName}
         </Text>
-        <Spacer minLength={8} />
+        {locPlate ? (
+          <Text
+            font={10}
+            fontWeight="medium"
+            foregroundStyle="secondaryLabel"
+            padding={{ horizontal: 4.5, vertical: 1 }}
+            background={{
+              light: 'rgba(120, 120, 128, 0.12)',
+              dark: 'rgba(255, 255, 255, 0.10)'
+            }}
+            clipShape={{ type: 'rect', cornerRadius: 4, style: 'continuous' }}
+            lineLimit={1}
+            layoutPriority={1}
+          >
+            {locPlate}
+          </Text>
+        ) : null}
+        <Spacer minLength={6} />
         <Text
           font={11.5}
           fontWeight={f.isOnline ? 'semibold' : 'medium'}

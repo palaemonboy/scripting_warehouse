@@ -2,7 +2,12 @@ import { Button, HStack, Image, Spacer, Text, VStack, ZStack } from 'scripting'
 import type { FriendStatusItem } from '../api'
 import { RefreshLolFriendsIntent } from '../app_intents'
 import { LolBadge } from '../components/LolBadge'
-import { formatMatchEndTime, formatMatchResultLabel, getStrings } from '../i18n'
+import {
+  formatLocationPlate,
+  formatMatchEndTime,
+  formatMatchResultLabel,
+  getStrings
+} from '../i18n'
 import type {
   AppLanguage,
   VisibleFriendsData,
@@ -79,9 +84,11 @@ function SmallFriendRow(props: {
       ? `${t.lastSeenPrefix} ${formatMatchEndTime(f.lastSeenOnlineSec, props.language, true)}`
       : ''
 
+  const locPlate = formatLocationPlate(f.location)
+
   return (
     <VStack alignment="leading" spacing={1.5} frame={{ maxWidth: 'infinity' }}>
-      <HStack alignment="center" spacing={4.5} frame={{ maxWidth: 'infinity' }}>
+      <HStack alignment="center" spacing={4} frame={{ maxWidth: 'infinity' }}>
         <Image systemName="circle.fill" font={5.5} foregroundStyle={dotColor} />
         <Text
           font={11.5}
@@ -93,7 +100,34 @@ function SmallFriendRow(props: {
         >
           {f.shortName}
         </Text>
-        <Spacer minLength={4} />
+        {locPlate ? (
+          clearMode ? (
+            <Text
+              font={8}
+              fontWeight="medium"
+              foregroundStyle={C.tertiary}
+              lineLimit={1}
+              layoutPriority={1}
+              {...(C.textShadow ? { shadow: C.textShadow } : {})}
+            >
+              {locPlate}
+            </Text>
+          ) : (
+            <Text
+              font={8}
+              fontWeight="medium"
+              foregroundStyle={C.secondary}
+              padding={{ horizontal: 3, vertical: 0.5 }}
+              background={C.pillBg}
+              clipShape={{ type: 'rect', cornerRadius: 3, style: 'continuous' }}
+              lineLimit={1}
+              layoutPriority={1}
+            >
+              {locPlate}
+            </Text>
+          )
+        ) : null}
+        <Spacer minLength={3} />
         <Text
           font={9.5}
           fontWeight={f.isOnline ? 'semibold' : 'medium'}
